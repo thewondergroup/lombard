@@ -778,3 +778,19 @@
 .j-card h3{transition:color .2s}
 .j-card:hover h3{color:var(--green)}
 @media (max-width:900px){.article-wrap{grid-template-columns:minmax(0,1fr)}.article-aside{position:static}}
+
+/* Menu header: download and allergen links side by side */
+.menu-dl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+
+/* Jazz Fridays offer extras */
+.op-upgrade{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:22px;padding:16px 18px;border:1px solid rgba(242,194,48,.45);background:rgba(242,194,48,.06)}
+.op-upgrade b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2;color:var(--white)}
+.op-upgrade span{font-size:14px;color:rgba(255,255,255,.72)}
+.op-upgrade strong{font-family:var(--serif);font-weight:300;font-size:40px;line-height:1;color:var(--yellow)}
+.op-sub{margin-top:28px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
+.op-drinks{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.op-drinks li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:16px}
+.op-drinks b{font-weight:400}
+.op-drinks span{color:var(--yellow)}
+.op-note{margin-top:18px;font-size:14px;font-style:italic;color:rgba(255,255,255,.7)}
+@media (max-width:520px){.op-drinks{grid-template-columns:minmax(0,1fr)}}
