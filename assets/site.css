@@ -18,6 +18,7 @@
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
   img,video{display:block;max-width:100%}
+  img{height:auto}
   a{color:inherit}
   h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;line-height:1.08;letter-spacing:-.005em}
   p{margin:0}
@@ -794,3 +795,14 @@
 .op-drinks span{color:var(--yellow)}
 .op-note{margin-top:18px;font-size:14px;font-style:italic;color:rgba(255,255,255,.7)}
 @media (max-width:520px){.op-drinks{grid-template-columns:minmax(0,1fr)}}
+/* journal: onward links at the end of a post */
+.article .related{margin-top:48px;padding-top:22px;border-top:1px solid var(--ink)}
+.article .related .label{margin:0 0 12px;color:var(--muted)}
+.article .related ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.article .related li{margin:0}
+.article .related a{font-family:var(--serif);font-size:22px;line-height:1.3}
+/* SEO: the small label above a hero title is part of the H1 (looks the same as before) */
+.page-hero h1.has-label{margin-top:0}
+.page-hero h1.has-label .label{display:flex;justify-content:center;margin:8px 0 20px;line-height:1.6}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.article .related .label{font-size:12px;line-height:1.6;max-width:none}

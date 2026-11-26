@@ -69,7 +69,7 @@
     const links = [...document.querySelectorAll('.overlay [data-photo]')];
     let loaded = false;
     const on = n => imgs.forEach((im, k) => im.classList.toggle('is-on', k === n));
-    btn.addEventListener('click', () => { if (!loaded) { imgs.forEach(im => { im.src = im.dataset.src; }); loaded = true; } on(imgs.length - 1); });
+    btn.addEventListener('click', () => { if (!loaded) { imgs.forEach(im => { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; }); loaded = true; } on(imgs.length - 1); });
     links.forEach(a => { a.addEventListener('mouseenter', () => on(+a.dataset.photo)); a.addEventListener('focus', () => on(+a.dataset.photo)); });
   })();
 

@@ -26,9 +26,10 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: python3 scripts/journal.py
+      - run: python3 scripts/llms_full.py
       - name: Commit changes
         run: |
           git config user.name "1 Lombard Street journal"
           git config user.email "actions@users.noreply.github.com"
-          git add -A post journal.html images/journal data sitemap.xml llms.txt
+          git add -A post journal.html images/journal data sitemap.xml llms.txt llms-full.txt
           if git diff --cached --quiet; then echo "No changes"; else git commit -m "Journal update" && git push; fi

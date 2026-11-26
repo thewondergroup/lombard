@@ -1,0 +1,47 @@
+name: Tell search engines about changes
+
+# After launch, every change to a page is sent to IndexNow (Bing, and through Bing's index ChatGPT search,
+# Copilot and DuckDuckGo), so new menus and posts are picked up in minutes rather than days.
+# Does nothing until the site is live on its own domain (the CNAME file that scripts/launch.py writes).
+on:
+  push:
+    branches: [main]
+    paths: ["**.html"]
+  workflow_run:
+    workflows: ["Update journal"]
+    types: [completed]
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Send changed pages to IndexNow
+        env:
+          KEY: e3d7e528b129904832499ac4b250625a
+        run: |
+          [ -f CNAME ] || { echo "Not live yet, skipping"; exit 0; }
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.request
+          host = open("CNAME").read().strip()
+          key = os.environ["KEY"]
+          changed = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD", "--", "*.html"], capture_output=True, text=True).stdout.split()
+          urls = []
+          for f in changed:
+              if f.startswith(("v1", "producers-", "404", "scripts/")) or not os.path.exists(f):
+                  continue
+              if 'http-equiv="refresh"' in open(f).read():
+                  continue
+              path = f[:-5]
+              urls.append(f"https://{host}/" + ("" if path == "index" else path))
+          if not urls:
+              print("No page changes"); raise SystemExit
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              print("IndexNow replied", urllib.request.urlopen(req, timeout=30).status, "for", len(urls), "pages")
+          except Exception as e:
+              print("IndexNow not reached:", e)
+          PY

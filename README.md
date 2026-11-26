@@ -56,6 +56,14 @@ These use Wix's domain-independent addresses, so they keep working after the DNS
 - Events brochure PDF (11 MB) and festive packages PDF (5 MB): `static.wixstatic.com/ugd/...`
 - Homepage hero video: `video.wixstatic.com/...`
 
+## Search and AI search
+- **Addresses** have no `.html` (`/menus`, `/fridays`, `/post/...`), the same as the old Wix site, so existing Google results and links carry straight over. The files are still `menus.html` etc.; GitHub Pages serves them at the clean address. Link to pages without `.html`.
+- **Structured data** (JSON-LD in each page's `<head>`): the restaurant (hours, address, rooms and capacities, profiles), menus with prices and vegetarian/vegan flags, events, FAQs, breadcrumbs, and each journal post. If a price, time or capacity changes on the page, change it in the JSON-LD and in `llms.txt` too.
+- **AI assistants**: `llms.txt` is a short fact sheet; `llms-full.txt` is the full text of every page and is rebuilt by `python3 scripts/llms_full.py` (the journal workflow runs it every hour). `scripts/launch.py` writes a `robots.txt` that names the AI crawlers as welcome.
+- **IndexNow**: after launch, `.github/workflows/indexnow.yml` tells Bing (which also feeds ChatGPT search and Copilot) about every changed page. The key is the `e3d7…txt` file at the root; leave it in place.
+- **Images**: photos are WebP in two sizes (`-m` 1000px, `-l` 2000px) with `srcset`, so phones get the small one. The `.jpg` copies stay for social sharing previews. New photo: save both sizes as `.jpg` and `.webp`.
+- **Journal posts** link on to the relevant pages automatically ("Read next"), chosen from the post title. The rules are at the top of `scripts/journal.py`.
+
 ## Journal (blog)
 Posts are written in Google Docs and listed in a Google Sheet. Every hour a GitHub Action (`.github/workflows/journal.yml`) reads the sheet, pulls each Doc and builds static pages at `/post/<slug>`, which is the same address pattern as the old Wix blog, so existing post links keep working. It also builds `journal.html`, and adds the posts to `sitemap.xml` and `llms.txt` with BlogPosting structured data.
 

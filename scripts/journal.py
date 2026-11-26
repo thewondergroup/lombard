@@ -236,9 +236,56 @@ def read_time(body):
     return max(1, math.ceil(len(re.sub(r"<[^>]+>", " ", body).split()) / 220))
 
 
+# Each post links on to the pages it's about, so readers (and search engines) can go from the story to the booking.
+RELATED = [
+    (r"private din|private event|private room|event venue", [("Private dining rooms", "private-dining"), ("Exclusive hire", "exclusive-hire")]),
+    (r"\bparty|\bparties|exclusive|\bevents?\b", [("Exclusive hire of the whole venue", "exclusive-hire"), ("Private dining rooms", "private-dining")]),
+    (r"wedding", [("Weddings", "weddings")]),
+    (r"christmas|festive", [("Christmas at Lombard", "christmas")]),
+    (r"brunch", [("Saturday Bottomless Brunch", "bottomless-brunch"), ("Menus", "menus")]),
+    (r"sunday|roast", [("Sunday lunch", "sunday-lunch")]),
+    (r"\bwines?\b", [("The wine list", "menus#wine"), ("Menus", "menus")]),
+    (r"\bbars?\b|\bdrinks?\b|cocktail|friday|jazz", [("Jazz Fridays", "fridays"), ("What's on", "whats-on")]),
+    (r"lunch|dinner|dining|restaurant|brasserie", [("Menus", "menus"), ("Private dining rooms", "private-dining")]),
+]
+
+
+def related_links(p):
+    """Up to three relevant pages, picked from the post's title and category."""
+    text = (html.unescape(p["title"]) + " " + p.get("category", "")).lower()
+    out = []
+    for pat, links in RELATED:
+        if re.search(pat, text):
+            out += [l for l in links if l[1] not in [o[1] for o in out]]
+    for l in [("Menus", "menus"), ("What's on", "whats-on"), ("Visit us", "visit")]:
+        if l[1] not in [o[1] for o in out]:
+            out.append(l)
+    return out[:3]
+
+
+def img_size(path):
+    if not Image:
+        return None
+    try:
+        with Image.open(os.path.join(ROOT, path)) as im:
+            return im.size
+    except Exception:
+        return None
+
+
+def with_sizes(body):
+    """Give article images a width and height so the page doesn't jump as they load."""
+    def one(m):
+        if " width=" in m.group(0):
+            return m.group(0)
+        size = img_size(m.group(1))
+        return m.group(0)[:-1] + f' width="{size[0]}" height="{size[1]}">' if size else m.group(0)
+    return re.sub(r'<img src="\.\./(images/journal/[^"]+)"[^>]*>', one, body)
+
+
 def card(p, prefix):
     cat = f'<span class="label">{esc(p["category"])}</span>' if p["category"] else f'<span class="label">{fmt_date(p["date"])}</span>'
-    return (f'<a class="tile reveal j-card" href="{prefix}post/{p["slug"]}.html"><div class="img"><img src="{prefix}{p["image"]}" alt="" loading="lazy"></div>'
+    return (f'<a class="tile reveal j-card" href="{prefix}post/{p["slug"]}"><div class="img"><img src="{prefix}{p["image"]}" alt="" loading="lazy"></div>'
             f'<div class="meta">{cat}<h3>{esc(p["title"])}</h3><p>{esc(p["summary"])}</p></div></a>')
 
 
@@ -259,16 +306,23 @@ def render(posts):
         more = [q for q in posts if q is not p][:3]
         more_html = ('<section class="sec stone"><div class="wrap"><p class="label label-rule reveal">From the journal</p>'
                      '<h2 class="h2 reveal">Keep reading</h2><div class="cards">' + "".join(card(q, "../") for q in more) + "</div></div></section>") if more else ""
+        size = img_size(p["image"])
+        image = {"@type": "ImageObject", "url": img, **({"width": size[0], "height": size[1]} if size else {})}
+        rel = related_links(p)
+        rel_html = ('<aside class="related"><p class="label">Read next</p><ul>'
+                    + "".join(f'<li><a href="../{u}">{esc(t)}</a></li>' for t, u in rel) + "</ul></aside>")
         schema = {"@context": "https://schema.org", "@graph": [
             {"@type": "BlogPosting", "@id": url + "#article", "headline": html.unescape(p["title"]), "description": html.unescape(p["summary"]),
-             "image": img, "datePublished": p["date"], "dateModified": p["date"], "inLanguage": "en-GB",
+             "url": url, "image": image, "datePublished": p["date"], "dateModified": p.get("modified") or p["date"], "inLanguage": "en-GB",
+             "isPartOf": {"@type": "Blog", "@id": SITE_URL + "journal#blog", "name": "1 Lombard Street Journal"},
+             "mentions": [{"@type": "WebPage", "url": SITE_URL + u.split("#")[0], "name": t} for t, u in rel],
              "author": {"@type": "Person" if p["author"] != "1 Lombard Street" else "Organization", "name": p["author"]},
-             "publisher": {"@type": "Organization", "@id": rid, "name": "1 Lombard Street", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/img/logo-dark.png"}},
+             "publisher": {"@type": "Restaurant", "@id": rid, "name": "1 Lombard Street", "url": SITE_URL, "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/img/logo-dark.png"}},
              "mainEntityOfPage": url, "articleSection": p["category"] or "Journal", "about": {"@id": rid},
              "wordCount": len(re.sub(r"<[^>]+>", " ", p["body"]).split())},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
-                {"@type": "ListItem", "position": 2, "name": "Journal", "item": SITE_URL + "journal.html"},
+                {"@type": "ListItem", "position": 2, "name": "Journal", "item": SITE_URL + "journal"},
                 {"@type": "ListItem", "position": 3, "name": html.unescape(p["title"]), "item": url}]}]}
         page = (tpl_post.replace("{{TITLE}}", esc(html.unescape(p["title"])) + " | 1 Lombard Street")
                 .replace("{{DESC}}", esc(html.unescape(p["summary"])))
@@ -276,7 +330,7 @@ def render(posts):
                 .replace("{{HERO}}", "../" + p["image"]).replace("{{H1}}", esc(html.unescape(p["title"])))
                 .replace("{{META}}", f'{fmt_date(p["date"])} · {esc(p["author"])} · {read_time(p["body"])} min read')
                 .replace("{{LABEL}}", esc(p["category"] or "Journal"))
-                .replace("{{BODY}}", p["body"]).replace("{{MORE}}", more_html))
+                .replace("{{BODY}}", with_sizes(p["body"]) + rel_html).replace("{{MORE}}", more_html))
         open(os.path.join(POST_DIR, p["slug"] + ".html"), "w").write(page)
         keep.add(p["slug"] + ".html")
     for f in os.listdir(POST_DIR):  # posts taken down in the sheet
@@ -285,9 +339,19 @@ def render(posts):
 
     grid = ('<div class="cards j-grid">' + "".join(card(p, "") for p in posts) + "</div>") if posts else \
         '<p class="big reveal" style="text-align:center">New stories from the hall are on their way.</p>'
-    idx_schema = {"@context": "https://schema.org", "@type": "Blog", "@id": SITE_URL + "journal.html#blog", "name": "1 Lombard Street Journal",
-                  "url": SITE_URL + "journal.html", "publisher": {"@id": rid}, "inLanguage": "en-GB",
-                  "blogPost": [{"@type": "BlogPosting", "headline": html.unescape(p["title"]), "url": f"{SITE_URL}post/{p['slug']}", "datePublished": p["date"]} for p in posts[:20]]}
+    jurl = SITE_URL + "journal"
+    idx_schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Blog", "@id": jurl + "#blog", "name": "1 Lombard Street Journal", "url": jurl, "inLanguage": "en-GB",
+         "description": "Stories, seasonal dishes and City of London dining guides from 1 Lombard Street, the brasserie opposite Bank station.",
+         "publisher": {"@type": "Restaurant", "@id": rid, "name": "1 Lombard Street", "url": SITE_URL},
+         "blogPost": [{"@type": "BlogPosting", "@id": f"{SITE_URL}post/{p['slug']}#article", "headline": html.unescape(p["title"]),
+                       "url": f"{SITE_URL}post/{p['slug']}", "datePublished": p["date"], "image": SITE_URL + p["image"]} for p in posts[:30]]},
+        {"@type": "CollectionPage", "@id": jurl + "#webpage", "url": jurl, "name": "Journal | Stories from 1 Lombard Street, Bank",
+         "isPartOf": {"@type": "WebSite", "@id": SITE_URL + "#website", "url": SITE_URL, "name": "1 Lombard Street"}, "about": {"@id": rid}, "inLanguage": "en-GB",
+         "dateModified": posts[0]["date"] if posts else datetime.date.today().isoformat()},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": "Journal", "item": jurl}]}]}
     open(os.path.join(ROOT, "journal.html"), "w").write(tpl_index.replace("{{GRID}}", grid).replace("{{JSONLD}}", ld(idx_schema)))
 
     # sitemap: replace the journal entries
@@ -295,7 +359,7 @@ def render(posts):
     if os.path.exists(sm_path):
         sm = open(sm_path).read()
         sm = re.sub(r"<url><loc>[^<]*(?:/post/|/journal)[^<]*</loc>.*?</url>", "", sm)
-        add = f"<url><loc>{SITE_URL}journal.html</loc><lastmod>{posts[0]['date'] if posts else datetime.date.today().isoformat()}</lastmod><priority>0.7</priority></url>"
+        add = f"<url><loc>{SITE_URL}journal</loc><lastmod>{posts[0]['date'] if posts else datetime.date.today().isoformat()}</lastmod><priority>0.7</priority></url>"
         add += "".join(f"<url><loc>{SITE_URL}post/{p['slug']}</loc><lastmod>{p['date']}</lastmod><priority>0.6</priority></url>" for p in posts)
         open(sm_path, "w").write(sm.replace("</urlset>", add + "</urlset>"))
     # llms.txt: list the latest posts
