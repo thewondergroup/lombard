@@ -42,7 +42,8 @@ Most photos are now served from `images/photos/`. A few still load from the live
 ### Old Wix addresses
 GitHub Pages can't do server redirects, so old Wix paths are handled two ways:
 - Pages that kept their name (`/fridays`, `/weddings`, `/bottomless-brunch`, `/whats-on`, `/gift-cards`, `/christmas`, `/private-dining`, `/loyalty`) resolve to the new `.html` page automatically.
-- Likely old paths with new names (`/blog`, `/contact`, `/about-us`, `/events`, `/careers`, `/book` and so on) have small forwarding pages at the root, marked noindex with a canonical to the new page. `404.html` also forwards anything else it recognises, including old `/post/...` blog links (to the journal until those posts are moved across).
+- Likely old paths with new names (`/blog`, `/contact`, `/about-us`, `/events`, `/careers`, `/book` and so on) have small forwarding pages at the root, marked noindex with a canonical to the new page. `404.html` also forwards anything else it recognises, and sends any unknown `/post/...` link to the journal.
+- Every page in the old Wix sitemap is covered (checked Nov 2026): `/1776`, `/lombard-club`, `/event-spaces`, `/events-private-hire` go to Private Dining; `/brasserie` to Exclusive Hire; `/downstairs` to Fridays; the old seasonal pages (Burns Night, St Patrick's, Mother's Day, whisky day) to What's On; the Lombard Hospitality pages (`/lombard-hospitality-2026`, `/lh-*`) to goosebox.co.uk. The Wix store pages (`/product-page/...`) were unused template placeholders and are left to 404.
 
 ### Brought across from Wix (Nov 2026)
 - The 20 blog posts are in the journal at their old `/post/<slug>` addresses, with their images in `images/journal/`. They're marked `"source": "wix"` in `data/journal.json` and stay live alongside posts added through the Google Sheet.
