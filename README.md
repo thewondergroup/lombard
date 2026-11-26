@@ -44,11 +44,16 @@ GitHub Pages can't do server redirects, so old Wix paths are handled two ways:
 - Pages that kept their name (`/fridays`, `/weddings`, `/bottomless-brunch`, `/whats-on`, `/gift-cards`, `/christmas`, `/private-dining`, `/loyalty`) resolve to the new `.html` page automatically.
 - Likely old paths with new names (`/blog`, `/contact`, `/about-us`, `/events`, `/careers`, `/book` and so on) have small forwarding pages at the root, marked noindex with a canonical to the new page. `404.html` also forwards anything else it recognises, including old `/post/...` blog links (to the journal until those posts are moved across).
 
-### Still on Wix (copy before the Wix plan is cancelled)
-- PDFs linked from the site: tipping policy, events brochure, festive packages, wine list, breakfast, brunch, Sunday lunch and Christmas menus.
-- Pages: Modern Slavery Policy and Terms & Conditions (footer and loyalty page).
-- Media still loaded from Wix's image CDN: hero video and poster, Christmas dining room, Head Chef, Goosebox, wedding and Fridays galleries.
-- The 20 existing blog posts.
+### Brought across from Wix (Nov 2026)
+- The 20 blog posts are in the journal at their old `/post/<slug>` addresses, with their images in `images/journal/`. They're marked `"source": "wix"` in `data/journal.json` and stay live alongside posts added through the Google Sheet.
+- PDFs now in `files/`: tipping policy, wine list, breakfast, Saturday brunch, Sunday lunch and Christmas menus.
+- Pages: `modern-slavery-policy.html` and `terms-conditions.html` (same addresses as before).
+- Images that loaded from Wix are in `images/site/`.
+
+### Still served by Wix's CDN
+These use Wix's domain-independent addresses, so they keep working after the DNS move, but stop if the Wix account is deleted. Replace them with compressed copies before that:
+- Events brochure PDF (11 MB) and festive packages PDF (5 MB): `static.wixstatic.com/ugd/...`
+- Homepage hero video: `video.wixstatic.com/...`
 
 ## Journal (blog)
 Posts are written in Google Docs and listed in a Google Sheet. Every hour a GitHub Action (`.github/workflows/journal.yml`) reads the sheet, pulls each Doc and builds static pages at `/post/<slug>`, which is the same address pattern as the old Wix blog, so existing post links keep working. It also builds `journal.html`, and adds the posts to `sitemap.xml` and `llms.txt` with BlogPosting structured data.

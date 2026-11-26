@@ -217,6 +217,9 @@ def fetch():
             post["image"] = first.group(1) if first else "images/photos/dome-l.jpg"
         posts.append(post)
         print("  published:", slug)
+    # posts brought across from the old Wix blog stay live unless the sheet has a row with the same slug
+    done = {p["slug"] for p in posts}
+    posts += [p for p in old.values() if p.get("source") == "wix" and p["slug"] not in done]
     return posts
 
 
