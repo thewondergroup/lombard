@@ -31,6 +31,8 @@ def text(t):
 
 def price(p):
     p = re.sub(r"(\d+\.\d)(?!\d)", r"\g<1>0", text(p))   # 7.5 -> 7.50
+    if re.search(r"\d+ for \d", p):                             # "3 for 18 / 6 for 27"
+        return re.sub(r"(\d+) for (\d)", r"\1 for £\2", p)
     return ("£" + p) if re.match(r"\d", p) else p
 
 
