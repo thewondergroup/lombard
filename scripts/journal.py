@@ -243,7 +243,6 @@ RELATED = [
     (r"wedding", [("Weddings", "weddings")]),
     (r"christmas|festive", [("Christmas at Lombard", "christmas")]),
     (r"brunch", [("Saturday Bottomless Brunch", "bottomless-brunch"), ("Menus", "menus")]),
-    (r"sunday|roast", [("Sunday lunch", "sunday-lunch")]),
     (r"\bwines?\b", [("The wine list", "menus#wine"), ("Menus", "menus")]),
     (r"\bbars?\b|\bdrinks?\b|cocktail|friday|jazz", [("Jazz Fridays", "fridays"), ("What's on", "whats-on")]),
     (r"lunch|dinner|dining|restaurant|brasserie", [("Menus", "menus"), ("Private dining rooms", "private-dining")]),

@@ -6,12 +6,11 @@ Full text of every page, with complete menus, prices and FAQs: https://www.1lomb
 
 ## Key facts
 - Address: 1 Lombard Street, London EC3V 9AA (City of London), directly opposite Bank station (Central, Northern, Waterloo & City lines, DLR). Monument is a short walk; Cannon Street around five minutes.
-- Opening hours: Monday to Friday 7am to 11pm; Saturday bottomless brunch 12pm to 5.30pm; Sunday lunch 12pm to 6pm.
+- Opening hours: Monday to Friday 7am to 11pm; Saturday bottomless brunch 12pm to 5.30pm; closed on Sundays.
 - Reservations: https://www.sevenrooms.com/reservations/1lombardstreet or 020 7929 6611. Events: events@1lombardstreet.com. General: reception@1lombardstreet.com.
 - Cuisine: modern British brasserie, with produce from named British suppliers (e.g. Peter Hannan salt-aged beef, Happy Egg Co. eggs, Neal's Yard cheeses). Vegetarian and vegan menu available.
 - Saturday Bottomless Brunch: £75 per person, sittings 12pm to 2pm and 3.30pm to 5.30pm.
 - Jazz Fridays: every Friday from 3pm to close. Steak frites (butcher's cut steak, peppercorn and béarnaise sauce, bottomless fries) £27; surf & turf with three grilled prawns £40; Negroni and espresso martini £10, rum punch and paloma £8; full à la carte also served.
-- Sunday lunch: roasts £35 per person (children's roast £17.50), 12pm to 6pm.
 - À la carte price guide: starters £12 to £25, mains £26 to £42, steaks from £48 (1kg côte de boeuf to share £130), sides £8, puddings £13 to £14. Breakfast from 7am on weekdays (full English £21).
 - Christmas: festive menu £78 per person for three courses; festive menus and party packages run 23 November to 22 December.
 - Gift cards: any amount, arranged by the team on reception@1lombardstreet.com or 020 7929 6611.
@@ -30,7 +29,7 @@ This file is the full text of 1lombardstreet.com. Prices are in pounds sterling 
 
 # 1 Lombard Street | Brasserie & Bar at Bank, City of London
 URL: https://www.1lombardstreet.com/
-Summary: All-day brasserie and bar in a Grade II listed banking hall opposite Bank station, City of London. Breakfast, lunch, dinner, Saturday brunch and Sunday lunch.
+Summary: All-day brasserie and bar in a Grade II listed banking hall opposite Bank station, City of London. Breakfast, lunch, dinner and Saturday brunch.
 
 ## , brasserie and bar at Bank in the City of London
 
@@ -94,7 +93,6 @@ The menus
 - [Breakfast](https://www.1lombardstreet.com/menus#breakfast)
 - [À la carte](https://www.1lombardstreet.com/menus#a-la-carte)
 - [Saturday brunch](https://www.1lombardstreet.com/menus#brunch)
-- [Sunday lunch](https://www.1lombardstreet.com/menus#sunday)
 - [Vegetarian & vegan](https://www.1lombardstreet.com/menus#vegetarian)
 - [Wine list](https://www.1lombardstreet.com/files/wine-list.pdf)
 
@@ -155,7 +153,7 @@ Events: events@1lombardstreet.com
 
 # Menus | Seasonal British Brasserie at Bank | 1 Lombard Street
 URL: https://www.1lombardstreet.com/menus
-Summary: Breakfast, à la carte, vegetarian and vegan, Saturday brunch and Sunday lunch menus at 1 Lombard Street, Bank. Seasonal British produce from named farms.
+Summary: Breakfast, à la carte, vegetarian and vegan, and Saturday brunch menus at 1 Lombard Street, Bank. Seasonal British produce from named farms.
 
 Menus
 
@@ -165,7 +163,7 @@ Classic brasserie cooking from Head Chef James Holden, built on British produce 
 
 Fish from British shores, vegetables from local growers and meat from small, award-winning producers. Simply served, honestly sourced.
 
-Breakfast À la carte Vegetarian & vegan Desserts Saturday brunch Sunday lunch Christmas Wine
+Breakfast À la carte Vegetarian & vegan Desserts Saturday brunch Christmas Wine
 
 Monday to Friday from 7am
 
@@ -350,30 +348,6 @@ Bottomless bubbles, rosé, Aperol Spritz and lager, a seasonal sharing spread, t
 - House fries: With every main
 - Live DJ: Feel-good classics all afternoon
 
-Sundays · 12pm to 6pm
-
-### Sunday lunch
-
-Roasts with roast potatoes, Yorkshire pudding, roasted roots, seasonal vegetables and bone marrow gravy.
-
-[Download PDF](https://www.1lombardstreet.com/files/sunday-lunch-menu.pdf)
-
-#### Roasts · £35 per person
-
-- Peter Hannan's Irish sirloin of beef
-- Suffolk pork belly
-- Roasted chicken breast
-- Vegan cauliflower roast
-- Children's roast (£17.50)
-
-#### To share & to finish
-
-- Colchester rock oysters (£6 each)
-- Cobble Lane cured British meats (£19)
-- British farmhouse cheese board (£18)
-- Sticky toffee pudding (£13)
-- Chocolate cake (£14): Chantilly cream
-
 23 November to 22 December
 
 ### Christmas menu
@@ -438,11 +412,11 @@ Book a table for breakfast, lunch, dinner or the weekend.
 
 # What's On at 1 Lombard Street | Events at Bank, City of London
 URL: https://www.1lombardstreet.com/whats-on
-Summary: Christmas at Lombard, Jazz Fridays, Saturday Bottomless Brunch, Sunday Lunch and seasonal events at 1 Lombard Street, opposite Bank station.
+Summary: Christmas at Lombard, Jazz Fridays, Saturday Bottomless Brunch and seasonal events at 1 Lombard Street, opposite Bank station.
 
 ## What's on Reasons to stay a little longer
 
-Christmas beneath the dome, Jazz Fridays, bottomless Saturdays and long Sunday lunches.
+Christmas beneath the dome, Jazz Fridays and bottomless Saturdays.
 
 Now booking · 23 Nov to 22 Dec
 
@@ -469,15 +443,6 @@ Every Saturday · 12pm & 3.30pm
 Free-flowing bubbles, beer and Aperol Spritz, a seasonal sharing spread, steak, lobster roll or eggs, and a live DJ.
 [Book brunch](https://www.sevenrooms.com/experiences/1lombardstreet/saturday-bottomless-brunch-9323781392) [Find out more](https://www.1lombardstreet.com/bottomless-brunch)
 
-£35 Sundays
-
-Every Sunday · 12pm to 6pm
-
-### Sunday Lunch
-
-Peter Hannan's sirloin, Suffolk pork belly and all the trimmings, beneath the glass cupola.
-[Book Sunday lunch](https://www.sevenrooms.com/experiences/1lombardstreet/sunday-lunch-at-1-lombard-street-5788027881226240) [Find out more](https://www.1lombardstreet.com/sunday-lunch)
-
 Every January
 
 ### Burns Night
@@ -490,7 +455,7 @@ Good to know
 ### Questions, answered
 
 Q: What's on at 1 Lombard Street each week?
-A: Jazz Fridays from 3pm every Friday, Bottomless Brunch every Saturday at 12pm and 3.30pm, and Sunday Lunch every Sunday from 12pm to 6pm.
+A: Jazz Fridays from 3pm every Friday, and Bottomless Brunch every Saturday at 12pm and 3.30pm.
 
 Q: How much is Bottomless Brunch?
 A: Saturday Bottomless Brunch is £75 per person, with free-flowing bubbles, beer and Aperol Spritz, a seasonal sharing spread, a main and a live DJ.
@@ -641,51 +606,6 @@ A: In the Brasserie beneath the glass cupola at 1 Lombard Street, London EC3V 9A
 Two sittings every Saturday. A discretionary 15% service charge applies.
 
 [Book brunch](https://www.sevenrooms.com/experiences/1lombardstreet/saturday-bottomless-brunch-9323781392)
-
-
----
-
-# Sunday Lunch & Roasts in the City | 1 Lombard Street, Bank
-URL: https://www.1lombardstreet.com/sunday-lunch
-Summary: Sunday roasts at 1 Lombard Street, Bank: Peter Hannan's Irish sirloin, Suffolk pork belly, chicken or vegan cauliflower roast, from £35. Sundays 12pm to 6pm.
-
-Every Sunday · 12pm to 6pm
-
-## Sunday Lunch
-
-Proper roasts beneath the dome, with all the trimmings.
-
-[Book Sunday lunch](https://www.sevenrooms.com/experiences/1lombardstreet/sunday-lunch-at-1-lombard-street-5788027881226240)
-
-The roast
-
-### The best seat in the City on a Sunday
-
-Roast potatoes, Yorkshire pudding, roasted roots, seasonal vegetables and bone marrow gravy, with your choice of roast.
-
-- Peter Hannan's Irish sirloin of beef £35
-- Suffolk pork belly £35
-- Roasted chicken breast £35
-- Vegan cauliflower roast £35
-- Children's roast £17.50
-
-[Book Sunday lunch](https://www.sevenrooms.com/experiences/1lombardstreet/sunday-lunch-at-1-lombard-street-5788027881226240) [Full Sunday menu](https://www.1lombardstreet.com/menus#sunday)
-
-Good to know
-
-### Questions, answered
-
-Q: Is 1 Lombard Street open on Sundays?
-A: Yes. Sunday lunch is served from 12pm to 6pm.
-
-Q: How much is Sunday lunch?
-A: Roasts are £35 per person, with a children's roast at £17.50. Choose from Peter Hannan's Irish sirloin of beef, Suffolk pork belly, roasted chicken breast or a vegan cauliflower roast.
-
-### Bring everyone
-
-Sunday lunch for the family, friends or the whole team. For larger groups, talk to our events team.
-
-[Book Sunday lunch](https://www.sevenrooms.com/experiences/1lombardstreet/sunday-lunch-at-1-lombard-street-5788027881226240) Group enquiries
 
 
 ---
@@ -1291,7 +1211,7 @@ Born at 1 Lombard Street, Goosebox brings the same seasonal cooking and polished
 
 ### Come and see for yourself
 
-Breakfast from 7am, lunch, dinner, Saturday brunch and Sunday lunch.
+Breakfast from 7am, lunch, dinner and Saturday brunch.
 
 [Book a table](https://www.sevenrooms.com/reservations/1lombardstreet) [View menus](https://www.1lombardstreet.com/menus)
 
@@ -1324,7 +1244,7 @@ Opening hours
 
 - Monday to Friday 7am to 11pm
 - Saturday Bottomless brunch, 12pm to 5.30pm
-- Sunday Sunday lunch, 12pm to 6pm
+- Sunday Closed
 
 Exclusive hire is available on request, including weekends.
 
@@ -1355,7 +1275,7 @@ Q: Where is 1 Lombard Street?
 A: 1 Lombard Street, London EC3V 9AA, in the City of London, directly opposite Bank station on the Central, Northern, Waterloo & City lines and the DLR.
 
 Q: What are the opening hours?
-A: Monday to Friday 7am to 11pm, Saturday bottomless brunch 12pm to 5.30pm, and Sunday lunch 12pm to 6pm.
+A: Monday to Friday 7am to 11pm, and Saturday bottomless brunch 12pm to 5.30pm. We are closed on Sundays.
 
 Q: How do I book a table?
 A: Book online through SevenRooms or call 020 7929 6611. For events and private dining, email events@1lombardstreet.com.

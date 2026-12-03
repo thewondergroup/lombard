@@ -5,9 +5,9 @@ It is hosted on GitHub Pages for review only and set to `noindex`, so search eng
 
 ## Pages
 - `index.html`: homepage, with the animated producers map
-- `menus.html`: every menu on one page with sticky tabs (breakfast, à la carte, vegetarian, desserts, brunch, Sunday lunch, drinks)
+- `menus.html`: every menu on one page with sticky tabs (breakfast, à la carte, vegetarian, desserts, brunch, drinks)
 - `whats-on.html`: events and offers
-- `fridays.html`, `bottomless-brunch.html`, `sunday-lunch.html`, `christmas.html`: individual experiences
+- `fridays.html`, `bottomless-brunch.html`, `christmas.html`: individual experiences
 - `private-dining.html`, `exclusive-hire.html`, `weddings.html`: events pages from the client's copy, with capacity tables and enquiry forms; forms open an email to the events team until the CRM or DesignMyNight link is added
 - `our-story.html`: the history, Head Chef and the scrolling producers map journey
 - `gift-cards.html`, `loyalty.html`
@@ -30,7 +30,7 @@ Most photos are now served from `images/photos/`. A few still load from the live
 ## SEO and GEO
 - Every page has its own title and description, a canonical URL, Open Graph and Twitter share tags, and local geo tags.
 - Structured data (JSON-LD) on every page: Restaurant (address, coordinates, hours, phone, booking action, cuisine, founder, head chef), WebSite, WebPage and breadcrumbs. Page extras: the full Menu with sections, items and prices (menus); weekly Events (brunch, Fridays, Sunday lunch); the Christmas event; rooms and capacities (private dining); EventVenue (exclusive hire, weddings); People (our story).
-- Visible FAQ sections, also marked up as FAQPage, on menus, Fridays, brunch, Sunday lunch, private dining, exclusive hire, weddings and visit, written as short factual answers that AI search tools can quote.
+- Visible FAQ sections, also marked up as FAQPage, on menus, Fridays, brunch, private dining, exclusive hire, weddings and visit, written as short factual answers that AI search tools can quote.
 - `llms.txt`: a plain-text summary of the key facts and pages for AI assistants. `sitemap.xml` lists every page.
 
 ### At launch
@@ -47,7 +47,7 @@ GitHub Pages can't do server redirects, so old Wix paths are handled two ways:
 
 ### Brought across from Wix (Nov 2026)
 - The 20 blog posts are in the journal at their old `/post/<slug>` addresses, with their images in `images/journal/`. They're marked `"source": "wix"` in `data/journal.json` and stay live alongside posts added through the Google Sheet.
-- PDFs now in `files/`: tipping policy, wine list, breakfast, Saturday brunch, Sunday lunch and Christmas menus.
+- PDFs now in `files/`: tipping policy, wine list, breakfast, Saturday brunch and Christmas menus.
 - Pages: `modern-slavery-policy.html` and `terms-conditions.html` (same addresses as before).
 - Images that loaded from Wix are in `images/site/`.
 
@@ -73,3 +73,8 @@ Posts are written in Google Docs and listed in a Google Sheet. Every hour a GitH
 1. Write the post in a Google Doc. Use Heading 1/2 for subheadings, normal bold, italics, links, bullet lists and images. Share the Doc as "Anyone with the link can view".
 2. Add a row to the sheet: Title, Date (YYYY-MM-DD), Author, a one-line Summary, a Hero image link (Google Drive or any image URL) and the Doc link. Category and Slug are optional.
 3. Set Status to `Publish`. The post goes live within the hour, or straight away if someone presses "Run workflow" in the Actions tab. Change Status back to `Draft` to take a post down. Edits to the Doc or sheet are picked up on the next run.
+
+## Sunday lunch (paused December 2026)
+
+Sunday lunch has stopped for now, so it is off the site: the menu section, the What's On entry, the hours (Sunday shows as closed), the structured data, `llms.txt` and the sitemap. `sunday-lunch.html`, `sunday.html` and `sunday-roast.html` forward to What's On. To bring it back, restore the page, the menu section and `files/sunday-lunch-menu.pdf` from the commit before this change (`git log -- sunday-lunch.html`), then put Sunday back in the hours in `assets/site.js` and the footer.
+
