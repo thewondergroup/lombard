@@ -7,7 +7,7 @@ It is hosted on GitHub Pages for review only and set to `noindex`, so search eng
 - `index.html`: homepage, with the animated producers map
 - `menus.html`: every menu on one page with sticky tabs (breakfast, à la carte, vegetarian, desserts, brunch, drinks)
 - `whats-on.html`: events and offers
-- `fridays.html`, `bottomless-brunch.html`, `christmas.html`: individual experiences
+- `fridays.html`, `bottomless-brunch.html`, `christmas.html`, `burns-night.html`: individual experiences
 - `private-dining.html`, `exclusive-hire.html`, `weddings.html`: events pages from the client's copy, with capacity tables and enquiry forms; forms open an email to the events team until the CRM or DesignMyNight link is added
 - `our-story.html`: the history, Head Chef and the scrolling producers map journey
 - `gift-cards.html`, `loyalty.html`
@@ -78,3 +78,6 @@ Posts are written in Google Docs and listed in a Google Sheet. Every hour a GitH
 
 Sunday lunch has stopped for now, so it is off the site: the menu section, the What's On entry, the hours (Sunday shows as closed), the structured data, `llms.txt` and the sitemap. `sunday-lunch.html`, `sunday.html` and `sunday-roast.html` forward to What's On. To bring it back, restore the page, the menu section and `files/sunday-lunch-menu.pdf` from the commit before this change (`git log -- sunday-lunch.html`), then put Sunday back in the hours in `assets/site.js` and the footer.
 
+## Burns Night
+
+`burns-night.html` is a register-interest page until the client confirms the 2027 date, menu, price and booking link. When they do: add the date to the hero label and FAQ, add a menu and price block (the `offer-poster` section on `fridays.html` is the pattern), point the buttons at the SevenRooms link, and add an `Event` entry to the structured data.

@@ -242,6 +242,7 @@ RELATED = [
     (r"\bparty|\bparties|exclusive|\bevents?\b", [("Exclusive hire of the whole venue", "exclusive-hire"), ("Private dining rooms", "private-dining")]),
     (r"wedding", [("Weddings", "weddings")]),
     (r"christmas|festive", [("Christmas at Lombard", "christmas")]),
+    (r"burns night|haggis|whisky", [("Burns Night", "burns-night")]),
     (r"brunch", [("Saturday Bottomless Brunch", "bottomless-brunch"), ("Menus", "menus")]),
     (r"\bwines?\b", [("The wine list", "menus#wine"), ("Menus", "menus")]),
     (r"\bbars?\b|\bdrinks?\b|cocktail|friday|jazz", [("Jazz Fridays", "fridays"), ("What's on", "whats-on")]),

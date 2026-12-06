@@ -13,7 +13,7 @@ import html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.1lombardstreet.com/"
-PAGES = ["index", "menus", "whats-on", "fridays", "bottomless-brunch", "christmas", "private-dining",
+PAGES = ["index", "menus", "whats-on", "fridays", "bottomless-brunch", "christmas", "burns-night", "private-dining",
          "exclusive-hire", "weddings", "our-story", "visit", "gift-cards", "loyalty"]
 
 
