@@ -806,8 +806,9 @@
 .page-hero h1.has-label .label{display:flex;justify-content:center;margin:8px 0 20px;line-height:1.6}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .article .related .label{font-size:12px;line-height:1.6;max-width:none}
-.img.vid video{width:100%;height:100%;object-fit:cover}
-.split2 > .img.vid{aspect-ratio:4/5}
+.vid{position:relative}
+.vid video{width:100%;height:100%;object-fit:cover}
+.split2 > .img.vid,.op-img.vid{aspect-ratio:4/5}
 .vid button{position:absolute;right:14px;bottom:14px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:0;background:rgba(21,48,42,.82);color:var(--white);font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .vid button:hover,.vid button[aria-pressed="true"]{background:var(--yellow);color:var(--ink)}
 .vid button svg{width:14px;height:14px}
