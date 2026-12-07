@@ -80,4 +80,4 @@ Sunday lunch has stopped for now, so it is off the site: the menu section, the W
 
 ## Burns Night
 
-`burns-night.html` is a register-interest page until the client confirms the 2027 date, menu, price and booking link. When they do: add the date to the hero label and FAQ, add a menu and price block (the `offer-poster` section on `fridays.html` is the pattern), point the buttons at the SevenRooms link, and add an `Event` entry to the structured data.
+`burns-night.html` carries the 2027 date (Monday 25 January) and the SevenRooms booking link. Still to come from the client: the menu, the price and the start time. When they arrive, add a menu and price block (the `offer-poster` section on `fridays.html` is the pattern) and add the time and price to the `Event` entry in the structured data.
