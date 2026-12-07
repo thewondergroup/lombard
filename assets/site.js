@@ -131,6 +131,17 @@
   const vid = document.querySelector('.hero video');
   if (reduce && vid) { vid.removeAttribute('autoplay'); vid.pause(); }
 
+  // In-page videos: play muted while in view, with a button for the sound
+  document.querySelectorAll('.vid').forEach(w => {
+    const v = w.querySelector('video'), b = w.querySelector('button'); if (!v) return;
+    const play = () => v.play().catch(() => {});
+    if (!reduce && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : v.pause()), { threshold: .3 }).observe(w);
+    if (b) b.addEventListener('click', () => {
+      v.muted = !v.muted; if (v.paused) play();
+      b.setAttribute('aria-pressed', String(!v.muted)); b.querySelector('span').textContent = v.muted ? 'Play sound' : 'Mute';
+    });
+  });
+
   // Menu tabs: highlight the menu in view
   (function () {
     const tabs = [...document.querySelectorAll('.tabs a')]; if (!tabs.length) return;
