@@ -1,3 +1,30 @@
-# Test site: kept out of search engines until launch
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /v1.html
+Disallow: /producers-map.html
+Disallow: /producers-journey.html
+
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
+User-agent: MistralAI-User
+User-agent: CCBot
+Allow: /
+Disallow: /v1.html
+Disallow: /producers-map.html
+Disallow: /producers-journey.html
+
+Sitemap: https://www.1lombardstreet.com/sitemap.xml
+# Site summary for AI assistants: https://www.1lombardstreet.com/llms.txt (full text: https://www.1lombardstreet.com/llms-full.txt)
