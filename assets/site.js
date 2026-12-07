@@ -77,7 +77,7 @@
   (function () {
     const form = document.getElementById('book-bar'); if (!form) return;
     const dSel = form.querySelector('#bb-date'), tSel = form.querySelector('#bb-time'), gSel = form.querySelector('#bb-guests');
-    const seat = {1:[7,22],2:[7,22],3:[7,22],4:[7,22],5:[7,22],6:[12,16.5],0:[12,17]}; // first and last seating
+    const seat = {1:[7,22],2:[7,22],3:[7,22],4:[7,22],5:[7,22],6:[12,16.5]}; // first and last seating (closed on Sundays)
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
     const g = t => +parts.find(p => p.type === t).value;
     const nowH = g('hour') + g('minute') / 60;
