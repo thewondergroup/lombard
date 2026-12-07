@@ -80,4 +80,4 @@ Sunday lunch has stopped for now, so it is off the site: the menu section, the W
 
 ## Burns Night
 
-`burns-night.html` carries the 2027 date (Monday 25 January) and the SevenRooms booking link. Still to come from the client: the menu, the price and the start time. When they arrive, add a menu and price block (the `offer-poster` section on `fridays.html` is the pattern) and add the time and price to the `Event` entry in the structured data.
+`burns-night.html` carries the 2027 date (Monday 25 January), the SevenRooms booking link, and the menu and price, which the client confirmed are the same as 2026 (four courses for £65). The start time is still to be confirmed; add it to the page and to the `Event` entry in the structured data when it is.
