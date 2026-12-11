@@ -2,6 +2,12 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<!-- Tracking: consent defaults + Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+try{var c=JSON.parse(localStorage.getItem('l1_consent')||'null');if(c&&c.v===1&&Date.now()-c.t<15552000000){gtag('consent','update',{analytics_storage:c.a?'granted':'denied',ad_storage:c.m?'granted':'denied',ad_user_data:c.m?'granted':'denied',ad_personalization:c.m?'granted':'denied'})}}catch(e){}</script>
+<script>if(/(^|\.)1lombardstreet\.com$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-5ZKX4Q6')}</script>
+<!-- End tracking -->
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Places to Have Dinner Near St. Paul’s Cathedral | 1 Lombard Street</title>
@@ -26,6 +32,7 @@
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5ZKX4Q6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
 <header class="site-header">
   <div class="wrap">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="overlay"><span class="bars" aria-hidden="true"></span><span class="word">Menu</span></button>
@@ -137,11 +144,25 @@
     </div>
     <div class="foot-base">
       <span>© 2026 1 Lombard Street</span>
-      <span><a href="../modern-slavery-policy">Modern Slavery Policy</a><a href="../files/tipping-policy.pdf">Tipping Policy</a></span>
+      <span><a href="../modern-slavery-policy">Modern Slavery Policy</a><a href="../files/tipping-policy.pdf">Tipping Policy</a><button type="button" class="cc-link" data-cc-open>Cookie settings</button></span>
     </div>
   </div>
 </footer>
 
+<div class="cc" id="cc" role="dialog" aria-labelledby="cc-t" hidden>
+  <div class="cc-main">
+    <p class="cc-t" id="cc-t">Cookies</p>
+    <p class="cc-p">We use cookies for analytics and to measure our ads. You can accept, reject or choose.</p>
+    <div class="cc-b"><button type="button" class="cc-btn" data-cc="reject">Reject all</button><button type="button" class="cc-btn" data-cc="choose">Choose</button><button type="button" class="cc-btn cc-go" data-cc="accept">Accept all</button></div>
+  </div>
+  <div class="cc-pref" hidden>
+    <p class="cc-t">Your choices</p>
+    <label class="cc-row"><span><b>Essential</b><i>Needed for the website to work. Always on.</i></span><input type="checkbox" checked disabled></label>
+    <label class="cc-row"><span><b>Analytics</b><i>Google Analytics, so we can see which pages are used.</i></span><input type="checkbox" id="cc-a"></label>
+    <label class="cc-row"><span><b>Marketing</b><i>Meta (Facebook and Instagram) and Google Ads measurement for our advertising.</i></span><input type="checkbox" id="cc-m"></label>
+    <div class="cc-b"><button type="button" class="cc-btn" data-cc="back">Back</button><button type="button" class="cc-btn cc-go" data-cc="save">Save choices</button></div>
+  </div>
+</div>
 <script src="../assets/site.js"></script>
 </body>
 </html>

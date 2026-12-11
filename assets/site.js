@@ -107,9 +107,10 @@
     dSel.addEventListener('change', fillTimes); fillTimes();
     form.addEventListener('submit', e => {
       e.preventDefault();
-      if (gSel.value === 'large') { location.href = 'mailto:events@1lombardstreet.com?subject=' + encodeURIComponent('Group booking ' + dSel.selectedOptions[0].text + ' ' + tSel.selectedOptions[0].text); return; }
+      if (gSel.value === 'large') { (window.dataLayer = window.dataLayer || []).push({ event: 'group_enquiry_click', link_url: 'mailto:events@1lombardstreet.com', source: 'booking_bar' }); location.href = 'mailto:events@1lombardstreet.com?subject=' + encodeURIComponent('Group booking ' + dSel.selectedOptions[0].text + ' ' + tSel.selectedOptions[0].text); return; }
       const q = new URLSearchParams({ date: dSel.value, party_size: gSel.value, start_time: tSel.value, default_date: dSel.value, default_party_size: gSel.value, default_time: tSel.value });
       const url = 'https://www.sevenrooms.com/reservations/1lombardstreet?' + q.toString();
+      (window.dataLayer = window.dataLayer || []).push({ event: 'booking_bar_submit', link_url: 'https://www.sevenrooms.com/reservations/1lombardstreet', party_size: gSel.value });
       const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url;
     });
   })();
@@ -158,6 +159,7 @@
     const d = new FormData(f), lines = [];
     for (const [k, v] of d) if (String(v).trim()) lines.push(k + ': ' + v);
     const subject = f.dataset.subject + (d.get('Name') ? ' from ' + d.get('Name') : '');
+    (window.dataLayer = window.dataLayer || []).push({ event: 'enquiry_form_submit', enquiry_type: f.dataset.subject || 'enquiry' });
     location.href = 'mailto:' + f.dataset.mailto + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     const b = f.querySelector('button'); if (b) b.textContent = 'Opening your email…';
   }));
@@ -192,3 +194,31 @@
     } else view.classList.add('in');
     apply();
   })();
+
+// Cookie consent + tracking events (Google Consent Mode v2 defaults are set inline in <head> before Tag Manager)
+(function(){
+  window.dataLayer = window.dataLayer || [];
+  var KEY = 'l1_consent', box = document.getElementById('cc');
+  function get(){ try { var c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (c && c.v === 1 && Date.now() - c.t < 15552000000) return c; } catch (e) {} return null; }
+  function gt(){ window.dataLayer.push(arguments); }
+  function clear(re){ document.cookie.split(';').forEach(function(k){ var n = k.split('=')[0].trim(); if (!re.test(n)) return;
+    var d = location.hostname.split('.'), gone = '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'; document.cookie = n + gone;
+    while (d.length > 1) { document.cookie = n + gone + ';domain=.' + d.join('.'); d.shift(); } }); }
+  if (box) {
+    var main = box.querySelector('.cc-main'), pref = box.querySelector('.cc-pref'), ca = document.getElementById('cc-a'), cm = document.getElementById('cc-m');
+    var apply = function(a, m){
+      gt('consent', 'update', { analytics_storage: a ? 'granted' : 'denied', ad_storage: m ? 'granted' : 'denied', ad_user_data: m ? 'granted' : 'denied', ad_personalization: m ? 'granted' : 'denied' });
+      try { localStorage.setItem(KEY, JSON.stringify({ v: 1, t: Date.now(), a: a, m: m })); } catch (e) {}
+      if (!a) clear(/^(_ga|_gid|_gat|_gcl)/); if (!m) clear(/^(_fbp|_fbc)/);
+      window.dataLayer.push({ event: 'consent_update', consent_analytics: a, consent_marketing: m });
+      box.hidden = true;
+    };
+    var open = function(){ var c = get(); ca.checked = !!(c && c.a); cm.checked = !!(c && c.m); main.hidden = false; pref.hidden = true; box.hidden = false; var b = box.querySelector('.cc-go'); if (b) b.focus(); };
+    box.addEventListener('click', function(e){ var b = e.target.closest('[data-cc]'); if (!b) return; var k = b.getAttribute('data-cc');
+      if (k === 'accept') apply(true, true); else if (k === 'reject') apply(false, false);
+      else if (k === 'choose') { main.hidden = true; pref.hidden = false; } else if (k === 'back') { pref.hidden = true; main.hidden = false; }
+      else if (k === 'save') apply(ca.checked, cm.checked); });
+    document.addEventListener('click', function(e){ var o = e.target.closest('[data-cc-open]'); if (o) { e.preventDefault(); open(); } });
+    if (!get()) box.hidden = false;
+  }
+})();
