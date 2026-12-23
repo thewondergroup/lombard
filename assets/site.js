@@ -109,6 +109,7 @@
       e.preventDefault();
       if (gSel.value === 'large') { (window.dataLayer = window.dataLayer || []).push({ event: 'group_enquiry_click', link_url: 'mailto:events@1lombardstreet.com', source: 'booking_bar' }); location.href = 'mailto:events@1lombardstreet.com?subject=' + encodeURIComponent('Group booking ' + dSel.selectedOptions[0].text + ' ' + tSel.selectedOptions[0].text); return; }
       const q = new URLSearchParams({ date: dSel.value, party_size: gSel.value, start_time: tSel.value, default_date: dSel.value, default_party_size: gSel.value, default_time: tSel.value });
+      if (window.l1AdTag) q.set('tracking', window.l1AdTag);
       const url = 'https://www.sevenrooms.com/reservations/1lombardstreet?' + q.toString();
       (window.dataLayer = window.dataLayer || []).push({ event: 'booking_bar_submit', link_url: 'https://www.sevenrooms.com/reservations/1lombardstreet', party_size: gSel.value });
       const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url;
@@ -221,4 +222,35 @@
     document.addEventListener('click', function(e){ var o = e.target.closest('[data-cc-open]'); if (o) { e.preventDefault(); open(); } });
     if (!get()) box.hidden = false;
   }
+})();
+
+
+// Ad bookings: visitors who land from a tagged Meta ad get that campaign's SevenRooms tracking code on every Book link,
+// so SevenRooms shows the booking (and what the guest spent) under "Lombard <campaign>" in Booked By
+(function () {
+  // utm_campaign on the ad -> tracking link ID created in SevenRooms (Marketing > Tracking Links)
+  var CODES = {
+    friday_night: 'lombard-friday-night',
+    saturday_bottomless: 'lombard-saturday-bottomless',
+    general_awareness: 'lombard-general-awareness'
+  };
+  var KEY = 'l1_book_tag', code = null;
+  var q = new URLSearchParams(location.search), c = q.get('utm_campaign');
+  if (q.get('utm_medium') === 'paid_social' && c && Object.prototype.hasOwnProperty.call(CODES, c)) {
+    code = CODES[c];
+    try { sessionStorage.setItem(KEY, code); } catch (e) {}
+  } else {
+    try { code = sessionStorage.getItem(KEY); } catch (e) {}
+  }
+  if (!code) return;
+  window.l1AdTag = code;
+  document.querySelectorAll('a[href*="sevenrooms.com"]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      if (u.hostname !== 'www.sevenrooms.com' || u.pathname.indexOf('/1lombardstreet') < 0) return;
+      if (u.searchParams.has('tracking')) return;
+      u.searchParams.set('tracking', code);
+      a.href = u.toString();
+    } catch (e) {}
+  });
 })();
