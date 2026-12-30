@@ -234,13 +234,28 @@
     saturday_bottomless: 'lombard-saturday-bottomless',
     general_awareness: 'lombard-general-awareness'
   };
-  var KEY = 'l1_book_tag', code = null;
+  // The tag is kept for 7 days (same as Meta's click attribution window) so guests who see the ad, leave, and come back
+  // later to book still show up under the right campaign. A newer ad click replaces an older tag.
+  var KEY = 'l1_book_tag', TTL = 7 * 24 * 60 * 60 * 1000, code = null;
+  function save(v) {
+    try { localStorage.setItem(KEY, JSON.stringify({ c: v, t: Date.now() })); } catch (e) {}
+    try { sessionStorage.setItem(KEY, v); } catch (e) {}
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.c && Date.now() - o.t < TTL) return o.c;
+      if (o) localStorage.removeItem(KEY);
+    } catch (e) {}
+    try { return sessionStorage.getItem(KEY); } catch (e) {}
+    return null;
+  }
   var q = new URLSearchParams(location.search), c = q.get('utm_campaign');
   if (q.get('utm_medium') === 'paid_social' && c && Object.prototype.hasOwnProperty.call(CODES, c)) {
     code = CODES[c];
-    try { sessionStorage.setItem(KEY, code); } catch (e) {}
+    save(code);
   } else {
-    try { code = sessionStorage.getItem(KEY); } catch (e) {}
+    code = load();
   }
   if (!code) return;
   window.l1AdTag = code;
